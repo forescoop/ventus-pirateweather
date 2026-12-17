@@ -45,6 +45,8 @@ public struct PirateWeatherForecastService: ForecastProviding {
     public static let attribution = "Data from Pirate Weather"
     public static let attributionURL = URL(string: "https://pirateweather.net")!
     public static let apiKeyURL = URL(string: "https://pirate-weather.apiable.io/products/weatherdata/plans")!
+    public static let logoImageName = "PirateWeatherLogo"
+    public static let logo = ForecastProviderLogo(imageName: logoImageName, bundle: .module, link: attributionURL, accessibilityLabel: "Pirate Weather", title: "Pirate Weather")
 
     public static let option = option(apiKey: { ForecastProviderKeys.apiKey(for: providerID) })
 
@@ -54,7 +56,8 @@ public struct PirateWeatherForecastService: ForecastProviding {
             name: "Pirate Weather",
             requiresAPIKey: true,
             isMixable: false,
-            apiKeyURL: apiKeyURL
+            apiKeyURL: apiKeyURL,
+            logo: logo
         ) { PirateWeatherForecastService(apiKey: apiKey) }
     }
 

@@ -6,6 +6,7 @@ import org.forescoop.ventus.data.provider.ForecastLocation
 import org.forescoop.ventus.data.provider.ForecastModelInfo
 import org.forescoop.ventus.data.provider.ForecastProvider
 import org.forescoop.ventus.data.provider.ProviderApiKeys
+import org.forescoop.ventus.data.provider.ProviderLogo
 
 class PirateWeatherForecastProvider(
     private val apiKey: () -> String? = { ProviderApiKeys.apiKey(ID) },
@@ -19,6 +20,7 @@ class PirateWeatherForecastProvider(
     override val requiresApiKey = true
     override val isMixable = false
     override val apiKeyUrl = API_KEY_URL
+    override val logo = ProviderLogo(LOGO, LOGO, ATTRIBUTION_URL, "Pirate Weather", title = "Pirate Weather")
 
     override suspend fun forecast(location: ForecastLocation, modelIds: List<String>): SpotForecast =
         repository.forecast(apiKey(), location.latitude, location.longitude, location.name, location.country, location.spotId, location.timeZone)
@@ -35,6 +37,7 @@ class PirateWeatherForecastProvider(
         const val ATTRIBUTION = "Data from Pirate Weather"
         const val ATTRIBUTION_URL = "https://pirateweather.net"
         const val API_KEY_URL = "https://pirate-weather.apiable.io/products/weatherdata/plans"
+        val LOGO: Int = R.drawable.pirateweather_logo
 
         fun create(context: Context, apiKey: () -> String? = { ProviderApiKeys.apiKey(ID) }): PirateWeatherForecastProvider =
             PirateWeatherForecastProvider(
