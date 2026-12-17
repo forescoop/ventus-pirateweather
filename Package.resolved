@@ -1,5 +1,5 @@
 {
-  "originHash" : "4d008b4b5206a24f213be14a1ea9d23f854a2a06673a0a9bd71775fe26aee0c1",
+  "originHash" : "d63f1a0a48941993efd4e9894881f4e2048db26609c1766a76c0605f6eb69825",
   "pins" : [
     {
       "identity" : "lottie-spm",
@@ -16,7 +16,7 @@
       "location" : "https://github.com/forescoop/ventus-core.git",
       "state" : {
         "branch" : "dev",
-        "revision" : "3968887c0b8d1ff3b351da79c81c34e702772e93"
+        "revision" : "de05e967a4650b62d9080553641d7b66e80872a8"
       }
     }
   ],
