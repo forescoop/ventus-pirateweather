@@ -86,7 +86,7 @@ class PirateWeatherClientTest {
         assertEquals(8123, response.remaining)
         val request = requests.single()
         assertEquals(apiKey, request.header("apikey"))
-        assertEquals("gzip,deflate", request.header("Accept-Encoding"))
+        assertNull(request.header("Accept-Encoding"))
         assertFalse(apiKey in request.url.toString())
     }
 

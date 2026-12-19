@@ -120,7 +120,6 @@ open class PirateWeatherClient(
     protected open suspend fun send(url: HttpUrl, apiKey: String): PirateWeatherResponse = withContext(Dispatchers.IO) {
         val request = Request.Builder().url(url)
             .header("apikey", apiKey)
-            .header("Accept-Encoding", "gzip,deflate")
             .header("Accept", "application/json")
             .build()
         http.newCall(request).execute().use { response ->
